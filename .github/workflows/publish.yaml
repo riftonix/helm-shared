@@ -18,7 +18,7 @@ env:
   # renovate: datasource=github-tags depName=riftonix/daggerverse versioning=semver extractVersion=^modules/git/v(?<version>.*)$
   GIT_MODULE: github.com/riftonix/daggerverse/modules/git@modules/git/v1.1.0
   # renovate: datasource=github-tags depName=riftonix/daggerverse versioning=semver extractVersion=^scenarios/helm-ci/v(?<version>.*)$
-  HELM_CI_SCENARIO: github.com/riftonix/daggerverse/scenarios/helm-ci@scenarios/helm-ci/v1.5.0
+  HELM_CI_SCENARIO: github.com/riftonix/daggerverse/scenarios/helm-ci@scenarios/helm-ci/v1.6.0
 
 jobs:
   prepare-targets:
@@ -91,7 +91,7 @@ jobs:
             publish-chart \
             --chart-source='${{ matrix.chart }}' \
             --git-tag-prefix='${{ matrix.chart }}' \
-            --oci-url="ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}/${chart_root}" \
+            --target-oci-url="ghcr.io/${{ github.repository_owner }}/${{ github.event.repository.name }}/${chart_root}" \
             --registry-address=ghcr.io \
             --registry-login='${{ github.actor }}' \
             --registry-password=env://GITHUB_TOKEN \
