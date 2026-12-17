@@ -5,8 +5,8 @@ on:
     branches:
       - master
     paths:
-      - charts/**
-      - libs/**
+      - charts/*/Chart.yaml
+      - libs/*/Chart.yaml
 
 permissions:
   contents: write
@@ -16,7 +16,7 @@ env:
   # renovate: datasource=repology depName=manjaro_stable/dagger
   DAGGER_VERSION: 0.21.11
   # renovate: datasource=github-tags depName=riftonix/daggerverse versioning=semver extractVersion=^modules/git/v(?<version>.*)$
-  GIT_MODULE: github.com/riftonix/daggerverse/modules/git@modules/git/v1.0.4
+  GIT_MODULE: github.com/riftonix/daggerverse/modules/git@modules/git/v1.1.0
   # renovate: datasource=github-tags depName=riftonix/daggerverse versioning=semver extractVersion=^scenarios/helm-ci/v(?<version>.*)$
   HELM_CI_SCENARIO: github.com/riftonix/daggerverse/scenarios/helm-ci@scenarios/helm-ci/v1.4.0
 
@@ -52,6 +52,7 @@ jobs:
               --head-ref='${{ github.sha }}' \
               --component-roots='charts/*' \
               --component-roots='libs/*' \
+              --component-files='Chart.yaml' \
               --single-component=false
             echo 'EOF'
           } >> "$GITHUB_OUTPUT"
