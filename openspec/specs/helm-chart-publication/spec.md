@@ -27,7 +27,7 @@ The `prepare-targets` job in `.github/workflows/publish.yaml` SHALL pass `--comp
 - **AND** it SHALL NOT contain `libs/common`
 
 ### Requirement: Publish and CI workflows pin updated Daggerverse components
-The `.github/workflows/ci.yaml` and `.github/workflows/publish.yaml` workflows SHALL pin `GIT_MODULE` to `modules/git/v1.1.0` and `HELM_CI_SCENARIO` to `scenarios/helm-ci/v1.5.0` with Renovate annotations, while preserving full-directory changed-chart discovery in `.github/workflows/ci.yaml`.
+The `.github/workflows/ci.yaml` and `.github/workflows/publish.yaml` workflows SHALL pin `GIT_MODULE` to `modules/git/v1.1.0` (or newer) and `HELM_CI_SCENARIO` to `scenarios/helm-ci/v1.6.0` (or newer) with Renovate annotations, using `--target-oci-url` in `.github/workflows/publish.yaml` and preserving full-directory changed-chart discovery in `.github/workflows/ci.yaml`.
 
 #### Scenario: PR verification still checks non-Chart.yaml edits
 - **WHEN** a pull request modifies any file under `charts/*`, `libs/*`, or `.github`
