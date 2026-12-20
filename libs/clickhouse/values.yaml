@@ -132,7 +132,7 @@ clickhousekeeperinstallations:
             spec:
               containers:
                 - name: clickhouse-keeper
-                  image: clickhouse/clickhouse-keeper:26.11
+                  image: clickhouse/clickhouse-keeper:26.12
         volumeClaimTemplates:
           - name: keeper-data
             spec:
