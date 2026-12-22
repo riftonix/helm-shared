@@ -36,8 +36,8 @@ PR merge strategy is `manual`. Update branches are force-pushed: an outdated PR 
 The equivalent invocation from the repository root opens real PRs:
 
 ```sh
-dagger -m github.com/riftonix/daggerverse/scenarios/helm-ci@scenarios/helm-ci/v1.4.0 call --source=. \
-  sync-charts-update --github-token=env:GITHUB_TOKEN --repository=riftonix/helm-shared --branch=master \
+dagger api call -m github.com/riftonix/daggerverse/scenarios/helm-ci@scenarios/helm-ci/v1.4.0 --source=. \
+  sync-charts-update --github-token=env://GITHUB_TOKEN --repository=riftonix/helm-shared --branch=master \
   --components=traefik
 ```
 
@@ -80,19 +80,19 @@ Other components are still updated, and the workflow run fails and names the fai
 
 ## Local preview
 
-Prerequisites: Dagger `0.21.11` or later. Package downloads expect an anonymously readable registry; no credentials are needed.
+Prerequisites: Dagger `1.0.0` or later. Package downloads expect an anonymously readable registry; no credentials are needed.
 
 Preview one component without writing the checkout:
 
 ```sh
-dagger -m github.com/riftonix/daggerverse/scenarios/helm-ci@scenarios/helm-ci/v1.4.0 call --source=. \
+dagger api call -m github.com/riftonix/daggerverse/scenarios/helm-ci@scenarios/helm-ci/v1.4.0 --source=. \
   sync-charts-diff --components=traefik
 ```
 
 Write the synchronized component and pin into the checkout:
 
 ```sh
-dagger -m github.com/riftonix/daggerverse/scenarios/helm-ci@scenarios/helm-ci/v1.4.0 call --source=. \
+dagger api call -m github.com/riftonix/daggerverse/scenarios/helm-ci@scenarios/helm-ci/v1.4.0 --source=. \
   sync-charts --components=traefik export --path=.
 ```
 
